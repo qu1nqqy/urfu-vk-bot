@@ -1,0 +1,7 @@
+.env
+data/bot.db
+data/*.docx
+__pycache__/
+*.pyc
+.venv/
+.idea/

@@ -1,0 +1,21 @@
+[project]
+name = "urfu"
+version = "0.1.0"
+description = "ВК-бот ЖБК ИнЭУ УрФУ"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "vkbottle>=4.7.0",
+    "sqlalchemy[asyncio]>=2.0",
+    "aiosqlite>=0.20",
+    "pydantic-settings>=2.0",
+    "aiosmtplib>=3.0",
+    "aiofiles>=23.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bot"]

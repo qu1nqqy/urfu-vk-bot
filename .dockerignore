@@ -1,0 +1,12 @@
+.venv/
+.git/
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+.env
+data/bot.db
+*.md
+.gitignore
+.python-version
+CONTEXT.md
