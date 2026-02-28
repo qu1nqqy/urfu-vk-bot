@@ -26,6 +26,14 @@ async def get_session() -> AsyncGenerator[AsyncSession, None]:
 
 
 async def init_db() -> None:
+    from pathlib import Path
+    from urllib.parse import urlparse
+
+    # Создаём папку для БД если её нет (актуально для data/bot.db)
+    db_path = urlparse(settings.database_url.replace("+aiosqlite", "")).path.lstrip("/")
+    if db_path and db_path != ":memory:":
+        Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     await _seed_email_configs()
