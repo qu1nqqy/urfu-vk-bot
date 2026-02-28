@@ -26,10 +26,6 @@ COPY main.py .
 # Папка для SQLite-базы и docx-шаблонов (монтируется снаружи)
 RUN mkdir -p data
 
-# Непривилегированный пользователь
-RUN useradd -m -u 1000 botuser && chown -R botuser:botuser /app
-USER botuser
-
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
