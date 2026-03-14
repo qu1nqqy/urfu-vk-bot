@@ -53,7 +53,7 @@ DORM_SELECT = (
 # ---------------------------------------------------------------------------
 DOCUMENTS_MENU = (
     Keyboard(one_time=True, inline=False)
-    .add(Text("Потерял пропуск"), color=KeyboardButtonColor.SECONDARY)
+    .add(Text("Утеря документов"), color=KeyboardButtonColor.SECONDARY)
     .add(Text("Сменил паспорт"), color=KeyboardButtonColor.SECONDARY)
     .row()
     .add(Text("Другая ситуация"), color=KeyboardButtonColor.SECONDARY)
