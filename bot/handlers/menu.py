@@ -2,6 +2,7 @@ from vkbottle.bot import Message
 from vkbottle.framework.labeler.bot import BotLabeler
 
 from bot.keyboards.main import MAIN_MENU
+from bot.state import dispenser
 
 labeler = BotLabeler()
 
@@ -18,4 +19,5 @@ _GREETINGS = [
 
 @labeler.message(text=["/start", "начать", "старт", "◀ Главное меню"] + _GREETINGS)
 async def cmd_start(message: Message) -> None:
+    await dispenser.delete(message.peer_id)
     await message.answer(WELCOME_TEXT, keyboard=MAIN_MENU)
