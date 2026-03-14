@@ -9,8 +9,7 @@ dependencies = [
     "sqlalchemy[asyncio]>=2.0",
     "aiosqlite>=0.20",
     "pydantic-settings>=2.0",
-    "aiosmtplib>=3.0",
-    "aiofiles>=23.0",
+"aiofiles>=23.0",
 ]
 
 [build-system]
