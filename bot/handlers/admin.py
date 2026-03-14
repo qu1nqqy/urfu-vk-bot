@@ -9,9 +9,7 @@ from bot.db.database import (
     async_session_factory,
     is_admin,
     list_admins,
-    list_email_configs,
     remove_admin,
-    set_email,
 )
 from bot.db.models import Appeal
 
@@ -29,9 +27,6 @@ async def cmd_admin_help(message: Message) -> None:
         "⚙️ Панель администратора\n\n"
         "Статистика:\n"
         "/stats — обращения по категориям\n\n"
-        "Email-адреса:\n"
-        "/emails — просмотр всех адресов\n"
-        "/email_set <назначение> <email> — изменить адрес\n\n"
         "Администраторы:\n"
         "/admins — список\n"
         "/admin_add <vk_id> — назначить\n"
@@ -58,37 +53,6 @@ async def cmd_stats(message: Message) -> None:
     for category, cnt in results:
         lines.append(f"• {category}: {cnt}")
     await message.answer("\n".join(lines))
-
-
-@labeler.message(AdminRule(), text="/emails")
-async def cmd_emails(message: Message) -> None:
-    configs = await list_email_configs()
-    if not configs:
-        await message.answer("Нет настроенных email-адресов.")
-        return
-
-    lines = ["📧 Email-адреса по назначениям:\n"]
-    for cfg in configs:
-        desc = cfg.description or cfg.purpose
-        lines.append(f"• {desc} ({cfg.purpose}): {cfg.email}")
-
-    lines.append("\nЧтобы изменить: /email_set <назначение> <email>")
-    lines.append("Пример: /email_set payment fin@urfu.ru")
-    await message.answer("\n".join(lines))
-
-
-@labeler.message(AdminRule(), text="/email_set <purpose> <email>")
-async def cmd_email_set(message: Message, purpose: str, email: str) -> None:
-    ok = await set_email(purpose.strip(), email.strip())
-    if ok:
-        await message.answer(f"✅ Email для {purpose} обновлён: {email}")
-    else:
-        configs = await list_email_configs()
-        valid = ", ".join(c.purpose for c in configs)
-        await message.answer(
-            f"❌ Назначение «{purpose}» не найдено.\n"
-            f"Доступные: {valid}"
-        )
 
 
 @labeler.message(AdminRule(), text="/admins")
