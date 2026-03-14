@@ -14,6 +14,7 @@ from bot.handlers import (
     menu,
     payment,
     resettlement,
+    settlement,
 )
 
 logging.basicConfig(
@@ -28,6 +29,7 @@ bot = Bot(token=settings.vk_token, state_dispenser=state_dispenser)
 # fallback — последним (handle_unknown ловит всё)
 bot.labeler.load(admin.labeler)
 bot.labeler.load(menu.labeler)
+bot.labeler.load(settlement.labeler)
 bot.labeler.load(resettlement.labeler)
 bot.labeler.load(payment.labeler)
 bot.labeler.load(complaint.labeler)
