@@ -3,7 +3,6 @@ from vkbottle.framework.labeler.bot import BotLabeler
 
 from bot.db.database import save_appeal
 from bot.keyboards.main import MAIN_MENU
-from bot.utils.email import send_email
 
 labeler = BotLabeler()
 
@@ -12,22 +11,15 @@ labeler = BotLabeler()
 async def handle_fallback(message: Message) -> None:
     await save_appeal(message.from_id, "нет_моей_проблемы")
 
-    body = (
-        f"Студент не нашёл нужный раздел в боте и нажал «Нет моей проблемы».\n\n"
-        f"VK ID: {message.from_id}\n"
-        f"Требуется личная консультация или расширение функционала бота."
-    )
-    await send_email(
-        subject="[ЖБК УрФУ] Нестандартное обращение",
-        body=body,
-        purpose="fallback",
-    )
-
     await message.answer(
-        "📨 Ваше обращение передано ответственному сотруднику ЖБК.\n\n"
-        "С вами свяжутся в рабочее время:\n"
-        "Пн, Ср: 10:00–13:00 | Пт: 14:00–17:00\n\n"
-        "Если вопрос срочный — позвоните: +7 (343) 375-44-44",
+        "Если вы не нашли ответ на свой вопрос, вы можете посетить кабинет ЖБК лично:\n\n"
+        "📍 Ул. Чапаева 20, каб. 204\n"
+        "Понедельник: 14:00–16:00\n"
+        "Среда: 10:00–16:00\n"
+        "Пятница: 9:00–12:00\n\n"
+        "📞 +7 912 691-75-10 (МАХ)\n"
+        "ВК: vk.ru/id894975561\n"
+        "Тел. 257-01-07 (доб. 103) — Горбунова Галина Анатольевна",
         keyboard=MAIN_MENU,
     )
 
