@@ -19,5 +19,6 @@ _GREETINGS = [
 
 @labeler.message(text=["/start", "начать", "старт", "◀ Главное меню"] + _GREETINGS)
 async def cmd_start(message: Message) -> None:
-    await dispenser.delete(message.peer_id)
+    if await dispenser.get(message.peer_id):
+        await dispenser.delete(message.peer_id)
     await message.answer(WELCOME_TEXT, keyboard=MAIN_MENU)
