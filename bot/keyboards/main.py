@@ -25,8 +25,6 @@ SETTLEMENT_MENU = (
     .row()
     .add(Text("Одноместное поселение"), color=KeyboardButtonColor.SECONDARY)
     .row()
-    .add(Text("Шаблон: переселение"), color=KeyboardButtonColor.SECONDARY)
-    .row()
     .add(Text("◀ Главное меню"), color=KeyboardButtonColor.NEGATIVE)
 ).get_json()
 
