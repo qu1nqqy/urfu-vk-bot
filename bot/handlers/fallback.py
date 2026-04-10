@@ -15,6 +15,7 @@ async def handle_unknown(message: Message) -> None:
         message.from_id, message.text, message.peer_id,
     )
     await message.answer(
-        "Я не понял ваш запрос. Воспользуйтесь кнопками меню 👇",
+        "Рад Вас приветствовать! Воспользуйтесь кнопками меню\n "
+        "👇",
         keyboard=MAIN_MENU,
     )
